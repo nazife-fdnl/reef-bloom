@@ -1,0 +1,7 @@
+{
+    "name": "MercanBahcesi.Core",
+    "rootNamespace": "MercanBahcesi.Core",
+    "references": [],
+    "autoReferenced": true,
+    "noEngineReferences": true
+}

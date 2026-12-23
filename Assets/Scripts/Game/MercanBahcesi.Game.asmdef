@@ -1,0 +1,6 @@
+{
+    "name": "MercanBahcesi.Game",
+    "rootNamespace": "MercanBahcesi.Game",
+    "references": ["MercanBahcesi.Core", "UnityEngine.UI"],
+    "autoReferenced": true
+}
