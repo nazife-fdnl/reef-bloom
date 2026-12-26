@@ -1,6 +1,6 @@
 using System;
 
-namespace MercanBahcesi.Core
+namespace ReefBloom.Core
 {
     /// <summary>Randomness behind an interface, so tests can use a fixed seed.</summary>
     public interface IRandom

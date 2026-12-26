@@ -1,9 +1,9 @@
 using System;
 using System.Collections.Generic;
-using MercanBahcesi.Core;
+using ReefBloom.Core;
 using UnityEngine;
 
-namespace MercanBahcesi.Game
+namespace ReefBloom.Game
 {
     public readonly struct ItemLook
     {

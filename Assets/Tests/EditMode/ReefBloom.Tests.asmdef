@@ -1,7 +1,7 @@
 {
-    "name": "MercanBahcesi.Tests",
-    "rootNamespace": "MercanBahcesi.Tests",
-    "references": ["MercanBahcesi.Core", "UnityEngine.TestRunner", "UnityEditor.TestRunner"],
+    "name": "ReefBloom.Tests",
+    "rootNamespace": "ReefBloom.Tests",
+    "references": ["ReefBloom.Core", "UnityEngine.TestRunner", "UnityEditor.TestRunner"],
     "includePlatforms": ["Editor"],
     "overrideReferences": true,
     "precompiledReferences": ["nunit.framework.dll"],

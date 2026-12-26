@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 
-namespace MercanBahcesi.Core
+namespace ReefBloom.Core
 {
     public enum GameState { Playing, Won, Lost }
 

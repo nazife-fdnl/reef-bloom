@@ -2,7 +2,7 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
-namespace MercanBahcesi.Game
+namespace ReefBloom.Game
 {
     /// <summary>Small helpers that build the UI from code.</summary>
     public static class UiFactory

@@ -1,6 +1,6 @@
 using System;
 
-namespace MercanBahcesi.Core
+namespace ReefBloom.Core
 {
     /// <summary>Obstacle. It can't be tapped; it is cleaned by blasts next to it or on it.</summary>
     public sealed class WasteItem : BoardItem

@@ -1,6 +1,6 @@
 using System;
 
-namespace MercanBahcesi.Core
+namespace ReefBloom.Core
 {
     /// <summary>The only place where items are created and given their ids.</summary>
     public sealed class ItemFactory

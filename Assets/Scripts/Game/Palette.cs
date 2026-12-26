@@ -1,7 +1,7 @@
-using MercanBahcesi.Core;
+using ReefBloom.Core;
 using UnityEngine;
 
-namespace MercanBahcesi.Game
+namespace ReefBloom.Game
 {
     /// <summary>All colours of the game in one place.</summary>
     public static class Palette

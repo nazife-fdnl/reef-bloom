@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 
-namespace MercanBahcesi.Core
+namespace ReefBloom.Core
 {
     /// <summary>Common behaviour of boosters. Subclasses only describe the shape of their blast.</summary>
     public abstract class BoosterItem : BoardItem

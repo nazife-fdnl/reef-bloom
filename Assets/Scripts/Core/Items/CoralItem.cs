@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 
-namespace MercanBahcesi.Core
+namespace ReefBloom.Core
 {
     public enum CoralColor { Red, Yellow, Green, Blue, Purple }
 

@@ -1,0 +1,6 @@
+{
+    "name": "ReefBloom.Game",
+    "rootNamespace": "ReefBloom.Game",
+    "references": ["ReefBloom.Core", "UnityEngine.UI"],
+    "autoReferenced": true
+}

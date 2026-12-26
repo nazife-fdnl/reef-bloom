@@ -1,9 +1,9 @@
 using System;
 using System.Linq;
-using MercanBahcesi.Core;
+using ReefBloom.Core;
 using UnityEngine;
 
-namespace MercanBahcesi.Game
+namespace ReefBloom.Game
 {
     /// <summary>Reads levels from Resources/Levels. A new level only needs a new JSON file.</summary>
     public sealed class LevelRepository

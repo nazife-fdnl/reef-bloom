@@ -1,10 +1,10 @@
 using System;
-using MercanBahcesi.Core;
+using ReefBloom.Core;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
-namespace MercanBahcesi.Game
+namespace ReefBloom.Game
 {
     /// <summary>Picture of one item. It reports taps and has no game rules.</summary>
     public sealed class ItemView : MonoBehaviour, IPointerDownHandler

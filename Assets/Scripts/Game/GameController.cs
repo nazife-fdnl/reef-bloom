@@ -1,8 +1,8 @@
 using System.Collections;
-using MercanBahcesi.Core;
+using ReefBloom.Core;
 using UnityEngine;
 
-namespace MercanBahcesi.Game
+namespace ReefBloom.Game
 {
     /// <summary>Connects the rules (GameSession) to the screen (BoardView and HudView).</summary>
     public sealed class GameController : MonoBehaviour
@@ -16,7 +16,7 @@ namespace MercanBahcesi.Game
 
         /// <summary>Starts the game in any scene, so no scene setup is needed.</summary>
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
-        private static void StartGame() => new GameObject("Mercan Bahcesi").AddComponent<GameController>();
+        private static void StartGame() => new GameObject("Reef Bloom").AddComponent<GameController>();
 
         private void Awake()
         {
@@ -34,6 +34,7 @@ namespace MercanBahcesi.Game
             _hud.ContinuePressed += StartLevel;
 
             StartLevel();
+            _hud.ShowStart();
         }
 
         private void OnDestroy()

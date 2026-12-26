@@ -1,10 +1,10 @@
 using System;
 using System.Collections.Generic;
-using MercanBahcesi.Core;
+using ReefBloom.Core;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace MercanBahcesi.Game
+namespace ReefBloom.Game
 {
     /// <summary>Level number, moves, goals and the result panel.</summary>
     public sealed class HudView : MonoBehaviour
@@ -37,22 +37,31 @@ namespace MercanBahcesi.Game
         public void ShowLevel(int number, GameSession session)
         {
             _resultPanel.SetActive(false);
-            _title.text = $"Seviye {number}";
+            _title.text = $"Level {number}";
             BuildGoals(session.Goals);
             Refresh(session);
         }
 
         public void Refresh(GameSession session)
         {
-            _moves.text = $"Hamle: {session.MovesLeft}";
+            _moves.text = $"Moves: {session.MovesLeft}";
             for (int i = 0; i < _goalTexts.Count; i++)
-                _goalTexts[i].text = session.Goals[i].IsComplete ? "Tamam" : session.Goals[i].Remaining.ToString();
+                _goalTexts[i].text = session.Goals[i].IsComplete ? "Done" : session.Goals[i].Remaining.ToString();
         }
+
+        public void ShowStart() => ShowPanel("Reef Bloom", "Play");
 
         public void ShowResult(bool won, bool wasLastLevel)
         {
-            _resultText.text = !won ? "Hamlen bitti" : wasLastLevel ? "Tüm resif temizlendi!" : "Resif canlandı!";
-            _buttonText.text = !won ? "Tekrar dene" : wasLastLevel ? "Baştan oyna" : "Sonraki seviye";
+            string message = !won ? "Out of moves" : wasLastLevel ? "Reef fully restored!" : "The reef is blooming!";
+            string button = !won ? "Try again" : wasLastLevel ? "Play again" : "Next level";
+            ShowPanel(message, button);
+        }
+
+        private void ShowPanel(string message, string button)
+        {
+            _resultText.text = message;
+            _buttonText.text = button;
             _resultPanel.SetActive(true);
         }
 

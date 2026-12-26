@@ -1,0 +1,4 @@
+<linker>
+  <!-- Level data is filled by JsonUtility, so the build must not strip it. -->
+  <assembly fullname="ReefBloom.Core" preserve="all" />
+</linker>

@@ -1,6 +1,6 @@
 {
-    "name": "MercanBahcesi.Core",
-    "rootNamespace": "MercanBahcesi.Core",
+    "name": "ReefBloom.Core",
+    "rootNamespace": "ReefBloom.Core",
     "references": [],
     "autoReferenced": true,
     "noEngineReferences": true

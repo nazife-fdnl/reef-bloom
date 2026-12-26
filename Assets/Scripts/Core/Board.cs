@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace MercanBahcesi.Core
+namespace ReefBloom.Core
 {
     /// <summary>Read-only view of the board. Items and the UI only ever see this.</summary>
     public interface IReadOnlyBoard

@@ -1,9 +1,9 @@
 using System;
 using System.Linq;
-using MercanBahcesi.Core;
+using ReefBloom.Core;
 using NUnit.Framework;
 
-namespace MercanBahcesi.Tests
+namespace ReefBloom.Tests
 {
     public sealed class GameSessionTests
     {

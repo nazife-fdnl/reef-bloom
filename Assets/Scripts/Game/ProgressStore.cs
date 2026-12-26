@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace MercanBahcesi.Game
+namespace ReefBloom.Game
 {
     /// <summary>Remembers the current level between sessions.</summary>
     public sealed class ProgressStore

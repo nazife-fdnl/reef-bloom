@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 
-namespace MercanBahcesi.Core
+namespace ReefBloom.Core
 {
     /// <summary>
     /// What happened in one move, in the order the player should see it.

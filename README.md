@@ -1,4 +1,4 @@
-# Mercan Bahçesi
+# Reef Bloom
 
 Unity 6 ve C# ile yazılmış, dokunmalı bir bulmaca oyunu. Yan yana duran aynı renkli mercanları toplayıp resifteki atıkları temizliyorsun. 8 seviye var.
 
@@ -24,7 +24,7 @@ Dokunma çalışmazsa **Project Settings > Player > Active Input Handling** ayar
 
 Testler: **Window > General > Test Runner > EditMode > Run All**.
 
-Build almak için boş bir sahne kaydedip **Build Profiles** listesine ekle.
+Web sürümü için Unity menüsünden **Reef Bloom > Build Web**. Sonuç `Builds/Web` klasörüne yazılır. (Unity'de Web desteği kurulu olmalı.)
 
 ## Mimari
 

@@ -1,6 +1,6 @@
 using System;
 
-namespace MercanBahcesi.Core
+namespace ReefBloom.Core
 {
     /// <summary>Something the player must collect. Subclasses decide which items count.</summary>
     public abstract class Goal

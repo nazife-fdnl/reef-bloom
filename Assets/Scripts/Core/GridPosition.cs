@@ -1,6 +1,6 @@
 using System;
 
-namespace MercanBahcesi.Core
+namespace ReefBloom.Core
 {
     /// <summary>A cell on the board. Row 0 is the bottom row.</summary>
     public readonly struct GridPosition : IEquatable<GridPosition>

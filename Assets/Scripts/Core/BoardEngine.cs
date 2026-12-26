@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 
-namespace MercanBahcesi.Core
+namespace ReefBloom.Core
 {
     /// <summary>Applies the rules of a move: blast, booster, gravity, refill and shuffle.</summary>
     public sealed class BoardEngine

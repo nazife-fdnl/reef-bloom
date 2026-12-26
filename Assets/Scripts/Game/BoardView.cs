@@ -2,11 +2,11 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
-using MercanBahcesi.Core;
+using ReefBloom.Core;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace MercanBahcesi.Game
+namespace ReefBloom.Game
 {
     /// <summary>Draws the board and plays moves. Item views are pooled instead of being destroyed.</summary>
     public sealed class BoardView : MonoBehaviour

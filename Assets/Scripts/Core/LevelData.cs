@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace MercanBahcesi.Core
+namespace ReefBloom.Core
 {
     /// <summary>
     /// Plain level data, filled from a JSON file. Public fields are needed by Unity's JsonUtility.

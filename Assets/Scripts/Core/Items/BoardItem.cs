@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace MercanBahcesi.Core
+namespace ReefBloom.Core
 {
     /// <summary>
     /// Base class of everything that can sit in a cell. The engine only talks to this type,
