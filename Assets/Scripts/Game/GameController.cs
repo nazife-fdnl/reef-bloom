@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Linq;
 using ReefBloom.Core;
 using UnityEngine;
 
@@ -11,6 +12,8 @@ namespace ReefBloom.Game
         private ProgressStore _progress;
         private BoardView _boardView;
         private HudView _hud;
+        private ReefView _reef;
+        private SoundPlayer _sound;
         private GameSession _session;
         private bool _isAnimating;
 
@@ -27,11 +30,15 @@ namespace ReefBloom.Game
 
             var sprites = new SpriteLibrary();
             var root = UiFactory.CreateCanvas(transform);
+            _sound = gameObject.AddComponent<SoundPlayer>();
+            _reef = ReefView.Create(root, sprites);
             _boardView = BoardView.Create(root, sprites);
             _hud = HudView.Create(root, sprites);
 
             _boardView.ItemTapped += OnItemTapped;
-            _hud.ContinuePressed += StartLevel;
+            _hud.ContinuePressed += OnContinuePressed;
+            _hud.SoundPressed += OnSoundPressed;
+            _hud.ShowSound(_sound.IsMuted);
 
             StartLevel();
             _hud.ShowStart();
@@ -40,7 +47,8 @@ namespace ReefBloom.Game
         private void OnDestroy()
         {
             _boardView.ItemTapped -= OnItemTapped;
-            _hud.ContinuePressed -= StartLevel;
+            _hud.ContinuePressed -= OnContinuePressed;
+            _hud.SoundPressed -= OnSoundPressed;
             if (_session != null) _session.MovePlayed -= OnMovePlayed;
         }
 
@@ -55,12 +63,29 @@ namespace ReefBloom.Game
             _isAnimating = false;
             _boardView.Show(_session.Board);
             _hud.ShowLevel(level.number, _session);
+            _reef.SetGrowth(0f);
+        }
+
+        private void OnContinuePressed()
+        {
+            _sound.PlayPop(1);
+            StartLevel();
+        }
+
+        private void OnSoundPressed()
+        {
+            _sound.ToggleMute();
+            _hud.ShowSound(_sound.IsMuted);
+            _sound.PlayPop(1);
         }
 
         private void OnItemTapped(GridPosition position)
         {
             if (_isAnimating || _session.State != GameState.Playing) return;
-            if (!_session.Tap(position)) _boardView.ShakeItem(position);
+            if (_session.Tap(position)) return;
+
+            _sound.PlayInvalid();
+            _boardView.ShakeItem(position);
         }
 
         private void OnMovePlayed(MoveResult result) => StartCoroutine(PlayMove(result));
@@ -69,6 +94,8 @@ namespace ReefBloom.Game
         {
             _isAnimating = true;
             _hud.Refresh(_session);
+            _reef.SetGrowth(_session.Progress);
+            PlayMoveSounds(result);
             yield return _boardView.Play(result);
             _isAnimating = false;
 
@@ -77,7 +104,16 @@ namespace ReefBloom.Game
             bool won = _session.State == GameState.Won;
             bool wasLastLevel = _progress.IsLastLevel;
             if (won) _progress.CompleteCurrentLevel();
-            _hud.ShowResult(won, wasLastLevel);
+            if (won) _sound.PlayWin(); else _sound.PlayLose();
+            _hud.ShowResult(won, wasLastLevel, _session.Stars);
+        }
+
+        private void PlayMoveSounds(MoveResult result)
+        {
+            if (result.Destroyed.Any(item => item.ActivatesWhenHit)) _sound.PlayBlast();
+            else _sound.PlayPop(result.Destroyed.Count);
+
+            if (result.CreatedBooster != null) _sound.PlayReward();
         }
     }
 }

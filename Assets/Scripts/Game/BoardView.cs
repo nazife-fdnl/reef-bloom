@@ -12,7 +12,8 @@ namespace ReefBloom.Game
     public sealed class BoardView : MonoBehaviour
     {
         private const float PopDuration = 0.14f;
-        private const float FallDuration = 0.28f;
+        private const float FallDuration = 0.34f;
+        private const int PiecesPerItem = 5;
         private const float AreaWidth = 1000f;
         private const float AreaHeight = 1240f;
 
@@ -20,6 +21,7 @@ namespace ReefBloom.Game
         private readonly Stack<ItemView> _pool = new Stack<ItemView>();
 
         private SpriteLibrary _sprites;
+        private EffectsView _effects;
         private RectTransform _area;
         private IReadOnlyBoard _board;
         private float _cellSize;
@@ -36,6 +38,7 @@ namespace ReefBloom.Game
             view._sprites = sprites;
             view._area = image.rectTransform;
             view._area.anchoredPosition = new Vector2(0f, -110f);
+            view._effects = EffectsView.Create(parent, sprites, view._area.anchoredPosition);
             return view;
         }
 
@@ -57,8 +60,10 @@ namespace ReefBloom.Game
         {
             foreach (var item in result.Damaged) _active[item].Refresh(_sprites);
 
+            foreach (var item in result.Destroyed) _effects.Burst(_active[item].Position, Palette.Of(item), PiecesPerItem);
+
             var popped = result.Destroyed.Select(item => _active[item]).ToList();
-            yield return Animate(PopDuration, t =>
+            yield return Tween.Animate(PopDuration, t =>
             {
                 foreach (var view in popped) view.SetScale(1f - t);
             });
@@ -106,10 +111,11 @@ namespace ReefBloom.Game
                 }
             }
 
-            yield return Animate(FallDuration, t =>
+            yield return Tween.Animate(FallDuration, t =>
             {
-                float eased = t * t * (3f - 2f * t);
-                foreach (var (view, from, to) in moves) view.Position = Vector2.Lerp(from, to, eased);
+                float eased = Tween.EaseOutBack(t);
+                foreach (var (view, from, to) in moves) view.Position = Vector2.LerpUnclamped(from, to, eased);
+                if (result.CreatedBooster != null) _active[result.CreatedBooster].SetScale(eased);
             });
         }
 
@@ -154,18 +160,7 @@ namespace ReefBloom.Game
 
         private static IEnumerator Shake(ItemView view)
         {
-            yield return Animate(0.2f, t => view.SetRotation(Mathf.Sin(t * Mathf.PI * 4f) * 10f * (1f - t)));
-        }
-
-        /// <summary>Calls step with a value going from 0 to 1. The last call is always exactly 1.</summary>
-        private static IEnumerator Animate(float duration, Action<float> step)
-        {
-            for (float time = 0f; time < duration; time += Time.deltaTime)
-            {
-                step(time / duration);
-                yield return null;
-            }
-            step(1f);
+            yield return Tween.Animate(0.2f, t => view.SetRotation(Mathf.Sin(t * Mathf.PI * 4f) * 10f * (1f - t)));
         }
     }
 }

@@ -1,6 +1,6 @@
 # Reef Bloom
 
-Unity 6 ve C# ile yazılmış, dokunmalı bir bulmaca oyunu. Yan yana duran aynı renkli mercanları toplayıp resifteki atıkları temizliyorsun. 8 seviye var.
+Unity 6 ve C# ile yazılmış, dokunmalı bir bulmaca oyunu. Yan yana duran aynı renkli mercanları toplayıp resifteki atıkları temizliyorsun. 16 seviye var.
 
 ![Reef Bloom ekran görüntüleri](docs/onizleme.png)
 
@@ -34,7 +34,7 @@ Web sürümü için Unity menüsünden **Reef Bloom > Build Web**. Sonuç `Build
 | --- | --- | --- |
 | Core | `Assets/Scripts/Core` | Oyun kuralları. Unity'ye hiç bağımlı değil (`noEngineReferences`). |
 | Game | `Assets/Scripts/Game` | Görüntü, animasyon, dokunma, kayıt. |
-| Tests | `Assets/Tests/EditMode` | Core için 19 NUnit testi. |
+| Tests | `Assets/Tests/EditMode` | Core için 22 NUnit testi. |
 
 Bir hamlenin akışı:
 
@@ -55,6 +55,11 @@ Kurallar hamleyi anında hesaplar, `BoardView` sonucu sonradan canlandırır. Bu
 
 - **Yeni seviye:** `Assets/Resources/Levels` klasörüne bir JSON dosyası ekle. `.` rastgele mercan, `1`-`9` o kadar canı olan atıktır.
 - **Yeni güçlendirici:** `BoosterItem`'dan bir sınıf türet, `ItemFactory`'ye oluşma koşulunu, `SpriteLibrary`'ye görünümünü ekle. `BoardEngine` değişmez.
+
+### Görsel ve ses
+
+- Bütün çizimler (`Shapes`, `SpritePainter`) ve sesler (`SoundPlayer`) kodla üretilir, projede hazır görsel ya da ses dosyası yoktur.
+- `ReefView` hedefler tamamlandıkça resifi büyütür.
 
 ### Performans ve erişilebilirlik
 

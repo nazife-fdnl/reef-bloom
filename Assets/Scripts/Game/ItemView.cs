@@ -9,7 +9,7 @@ namespace ReefBloom.Game
     /// <summary>Picture of one item. It reports taps and has no game rules.</summary>
     public sealed class ItemView : MonoBehaviour, IPointerDownHandler
     {
-        private const float FillRatio = 0.88f;
+        private const float FillRatio = 0.92f;
 
         private Image _image;
         private Action<BoardItem> _onClick;
@@ -42,12 +42,7 @@ namespace ReefBloom.Game
             Refresh(sprites);
         }
 
-        public void Refresh(SpriteLibrary sprites)
-        {
-            var look = sprites.LookOf(_item);
-            _image.sprite = look.Sprite;
-            _image.color = look.Color;
-        }
+        public void Refresh(SpriteLibrary sprites) => _image.sprite = sprites.Of(_item);
 
         public void SetScale(float scale) => transform.localScale = Vector3.one * scale;
 

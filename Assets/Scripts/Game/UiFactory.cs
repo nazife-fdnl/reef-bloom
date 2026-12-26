@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Events;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
@@ -17,7 +18,8 @@ namespace ReefBloom.Game
             var camera = Camera.main;
             if (camera == null) camera = new GameObject("Camera").AddComponent<Camera>();
             camera.clearFlags = CameraClearFlags.SolidColor;
-            camera.backgroundColor = Palette.Sea;
+            camera.backgroundColor = Palette.Deep;
+            if (camera.GetComponent<AudioListener>() == null) camera.gameObject.AddComponent<AudioListener>();
 
             if (EventSystem.current == null)
                 new GameObject("EventSystem", typeof(EventSystem), typeof(StandaloneInputModule));
@@ -50,6 +52,19 @@ namespace ReefBloom.Game
             return image;
         }
 
+        public static Button CreateButton(string name, Transform parent, Sprite sprite, Color color, Vector2 position, Vector2 size, UnityAction onClick)
+        {
+            var image = CreateImage(name, parent, sprite, color);
+            image.type = Image.Type.Sliced;
+            image.raycastTarget = true;
+            image.rectTransform.anchoredPosition = position;
+            image.rectTransform.sizeDelta = size;
+
+            var button = image.gameObject.AddComponent<Button>();
+            button.onClick.AddListener(onClick);
+            return button;
+        }
+
         public static Text CreateText(string name, Transform parent, int size, Vector2 position, Vector2 area)
         {
             if (_font == null) _font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
@@ -57,6 +72,7 @@ namespace ReefBloom.Game
             var text = CreateRect(name, parent).gameObject.AddComponent<Text>();
             text.font = _font;
             text.fontSize = size;
+            text.fontStyle = FontStyle.Bold;
             text.color = Color.white;
             text.alignment = TextAnchor.MiddleCenter;
             text.raycastTarget = false;

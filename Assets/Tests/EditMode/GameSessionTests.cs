@@ -19,6 +19,15 @@ namespace ReefBloom.Tests
         private static GridPosition FindMove(GameSession session) =>
             session.Board.AllPositions().First(p => session.Board[p].GetAffectedCells(session.Board, p).Count > 0);
 
+        private static GridPosition BestRedMove(GameSession session)
+        {
+            var board = session.Board;
+            return board.AllPositions()
+                .Where(p => board[p].GetAffectedCells(board, p).Count > 0)
+                .OrderByDescending(p => board[p].GetAffectedCells(board, p).Count(c => board[c] is CoralItem coral && coral.Color == CoralColor.Red))
+                .First();
+        }
+
         [Test]
         public void ValidMove_SpendsOneMove_AndRaisesEventOnce()
         {
@@ -58,6 +67,31 @@ namespace ReefBloom.Tests
 
             Assert.AreEqual(GameState.Won, session.State);
             Assert.AreEqual(0, session.Goals[0].Remaining);
+        }
+
+        [TestCase(100, 3)]
+        [TestCase(1, 1)]
+        public void Stars_DependOnMovesLeft(int moves, int expected)
+        {
+            // The group with the most red corals is played, so the small goal is always reached.
+            var session = new GameSession(Level(moves, 4), new SeededRandom(1));
+            Assert.AreEqual(0, session.Stars);
+
+            while (session.State == GameState.Playing) session.Tap(BestRedMove(session));
+
+            Assert.AreEqual(GameState.Won, session.State);
+            Assert.AreEqual(expected, session.Stars);
+        }
+
+        [Test]
+        public void Progress_GoesFromZeroToOne()
+        {
+            var session = new GameSession(Level(100, 5), new SeededRandom(1));
+            Assert.AreEqual(0f, session.Progress);
+
+            while (session.State == GameState.Playing) session.Tap(BestRedMove(session));
+
+            Assert.AreEqual(1f, session.Progress);
         }
 
         [Test]

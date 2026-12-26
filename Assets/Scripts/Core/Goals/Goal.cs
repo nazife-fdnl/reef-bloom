@@ -5,12 +5,14 @@ namespace ReefBloom.Core
     /// <summary>Something the player must collect. Subclasses decide which items count.</summary>
     public abstract class Goal
     {
+        public int Amount { get; }
         public int Remaining { get; private set; }
         public bool IsComplete => Remaining == 0;
 
         protected Goal(int amount)
         {
             if (amount <= 0) throw new ArgumentOutOfRangeException(nameof(amount));
+            Amount = amount;
             Remaining = amount;
         }
 
