@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="description" content="Reef Bloom: a puzzle game made with Unity. Match corals, clear the waste and bring the reef back to life.">
+  <title>Reef Bloom</title>
+  <link rel="icon" href="TemplateData/favicon.ico">
+  <style>
+    html, body { margin: 0; height: 100%; overflow: hidden; background: #08243c; }
+    body { display: flex; align-items: center; justify-content: center; font-family: Arial, sans-serif; color: #fff; }
+    /* Portrait frame that always fits the window; on phones it fills the screen. */
+    #game { position: relative; height: 100vh; height: 100dvh; width: min(100vw, 56.25vh); }
+    @media (max-aspect-ratio: 9/14) { #game { width: 100vw; } }
+    canvas { display: block; width: 100%; height: 100%; outline: none; touch-action: none; background: #0c3454; }
+    #loading { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px; font-size: 32px; background: #0c3454; }
+    #track { width: 60%; height: 10px; border-radius: 5px; background: #08243c; overflow: hidden; }
+    #bar { width: 0; height: 100%; background: #e87050; }
+    #error { font-size: 16px; padding: 0 24px; text-align: center; }
+  </style>
+</head>
+<body>
+  <div id="game">
+    <canvas id="unity-canvas" tabindex="-1"></canvas>
+    <div id="loading">Reef Bloom<div id="track"><div id="bar"></div></div><div id="error" role="alert"></div></div>
+  </div>
+  <script src="Build/Web.loader.js"></script>
+  <script>
+    const loading = document.getElementById("loading");
+    createUnityInstance(document.getElementById("unity-canvas"), {
+      dataUrl: "Build/Web.data.unityweb",
+      frameworkUrl: "Build/Web.framework.js.unityweb",
+      codeUrl: "Build/Web.wasm.unityweb",
+      streamingAssetsUrl: "StreamingAssets",
+      companyName: "Nazife Fidanol",
+      productName: "Reef Bloom",
+      productVersion: "1.0"
+    }, progress => { document.getElementById("bar").style.width = 100 * progress + "%"; })
+      .then(() => loading.remove())
+      .catch(error => { document.getElementById("error").textContent = "The game could not start: " + error; });
+  </script>
+</body>
+</html>

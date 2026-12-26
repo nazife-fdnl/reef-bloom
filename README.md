@@ -2,7 +2,9 @@
 
 Unity 6 ve C# ile yazılmış, dokunmalı bir bulmaca oyunu. Yan yana duran aynı renkli mercanları toplayıp resifteki atıkları temizliyorsun. 8 seviye var.
 
-![Oyun ekranı önizlemesi](docs/onizleme.png)
+![Reef Bloom ekran görüntüleri](docs/onizleme.png)
+
+**Tarayıcıda oyna:** https://nazife-fdnl.github.io/reef-bloom/
 
 ## Nasıl oynanır?
 
@@ -24,7 +26,7 @@ Dokunma çalışmazsa **Project Settings > Player > Active Input Handling** ayar
 
 Testler: **Window > General > Test Runner > EditMode > Run All**.
 
-Web sürümü için Unity menüsünden **Reef Bloom > Build Web**. Sonuç `Builds/Web` klasörüne yazılır. (Unity'de Web desteği kurulu olmalı.)
+Web sürümü için Unity menüsünden **Reef Bloom > Build Web**. Sonuç `Builds/Web` klasörüne yazılır, oyun dosyaları yayındaki sayfanın klasörüne (`docs/Build`) kopyalanır. (Unity'de Web desteği kurulu olmalı.)
 
 ## Mimari
 
